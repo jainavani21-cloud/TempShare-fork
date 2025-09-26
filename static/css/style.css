@@ -41,7 +41,7 @@ h1 {
 }
 
 .button {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
@@ -56,8 +56,11 @@ h1 {
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
-.button:hover {
+.button:hover,
+.button:focus {
     background-color: var(--primary-dark);
+    outline: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.12);
 }
 
 .button .material-icons {
@@ -99,6 +102,7 @@ h1 {
 .file-name {
     flex-grow: 1;
     margin-right: 1rem;
+    overflow-wrap: anywhere;
 }
 
 .button-container {
@@ -117,11 +121,15 @@ h1 {
     align-items: center;
     justify-content: center;
     transition: transform 0.2s ease;
+    border-radius: 4px;
 }
 
 .download-file:hover,
-.remove-file:hover {
-    transform: scale(1.1);
+.remove-file:hover,
+.download-file:focus,
+.remove-file:focus {
+    transform: scale(1.05);
+    outline: none;
 }
 
 .download-file {
@@ -151,9 +159,9 @@ h1 {
 .modal-content {
     position: relative;
     background-color: var(--card-color);
-    margin: 15% auto;
+    margin: 8% auto;
     padding: 20px;
-    width: 80%;
+    width: 90%;
     max-width: 500px;
     border-radius: 8px;
     text-align: center;
@@ -166,6 +174,8 @@ h1 {
     font-size: 28px;
     font-weight: bold;
     cursor: pointer;
+    background: none;
+    border: none;
 }
 
 #qr-code {
@@ -179,4 +189,33 @@ h1 {
         flex-direction: row;
         justify-content: flex-start;
     }
-} 
+}
+
+/* flash messages fallback style in case template doesn't include it */
+.flash-messages {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.flash-message {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem;
+    margin: 0.5rem 0;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
